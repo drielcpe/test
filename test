@@ -1,0 +1,56 @@
+
+https://docs.docker.com/engine/install/ubuntu/
+
+# Add Docker's official GPG key:
+sudo apt-get update
+sudo apt-get install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository to Apt sources:
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+sudo docker run hello-world
+
+sudo docker ps
+sudo usermod -aG docker $USER
+newgrp docker
+groups
+
+mkdir ziti 
+pushd ziti
+git init
+git config --global init.defaultBranch 
+git status
+
+wget -O controller.compose.yaml https://get.openziti.io/dist/docker-images/ziti-controller/compose.yml
+ll
+
+cat .env
+vi .env
+
+
+cat .env
+COMPOSE_FILE=controller.compose.yml:router.compose.yml
+ZITI_PWD=""
+ZITI_CTRL_ADVERTISED_ADDRESS=
+
+root@groot-Standard-PC-i440FX-PIIX-1996:~/ziti# wget -O router.compose.yml https://get.openziti.io/dist/docker-images/ziti-router/compose.yml
+
+#install bash
+
+curl -sS https://get.openziti.io/install.bash \
+| sudo bash -s openziti
+
+ziti version
+
+
+ziti edge login 127.0.0.1:1280 -u admin -p pass
+ziti edge list identities
